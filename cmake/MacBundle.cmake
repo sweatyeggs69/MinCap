@@ -41,7 +41,7 @@ function(mincap_configure_bundle target)
         COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:${target}>"
         COMMENT "Ad-hoc signing MinCap.app")
 
-    set(dmg "${CMAKE_CURRENT_BINARY_DIR}/MinCap-${PROJECT_VERSION}-macOS.dmg")
+    set(dmg "${CMAKE_CURRENT_BINARY_DIR}/MinCap-macOS.dmg")
     set(stage "${CMAKE_CURRENT_BINARY_DIR}/dmg-stage")
     add_custom_target(dmg
         COMMAND "${CMAKE_COMMAND}" -E rm -rf "${stage}" "${dmg}"

@@ -46,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: MinCap-macOS
-          path: build/MinCap-*-macOS.dmg
+          path: build/MinCap-macOS.dmg
           if-no-files-found: error
 
   windows:
@@ -95,7 +95,7 @@ jobs:
         run: |
           $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
           $dumpbin = & $vswhere -latest -products * -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
-          $exe = Get-ChildItem build -Filter "MinCap-*-Windows-x64.exe" | Select-Object -First 1
+          $exe = Get-ChildItem build -Filter "MinCap-Windows-x64.exe" | Select-Object -First 1
           $deps = & $dumpbin /nologo /dependents $exe.FullName | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '\.dll$' }
           Write-Host "Imports:"; $deps | ForEach-Object { Write-Host "  $_" }
           $bad = $deps | Where-Object {
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: MinCap-Windows
-          path: build/MinCap-*-Windows-x64.exe
+          path: build/MinCap-Windows-x64.exe
           if-no-files-found: error
 
   linux:
@@ -182,7 +182,6 @@ jobs:
           }
           {
             set -ex
-            VERSION=$(sed -n 's/^project(mincap LANGUAGES C CXX VERSION \([0-9.]*\)).*/\1/p' CMakeLists.txt)
             DESTDIR="$PWD/AppDir" cmake --install build
             cp packaging/linux/mincap.desktop AppDir/mincap.desktop
             cp build/mincap.png AppDir/mincap.png
@@ -191,13 +190,13 @@ jobs:
             find AppDir -maxdepth 4 | sort
             curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage
             chmod +x appimagetool
-            ./appimagetool AppDir "MinCap-${VERSION}-Linux-x64.AppImage"
+            ./appimagetool AppDir "MinCap-Linux-x64.AppImage"
           } > appimage.log 2>&1 || { cat appimage.log; fail; }
           cat appimage.log
       - uses: actions/upload-artifact@v6
         with:
           name: MinCap-Linux
-          path: MinCap-*-Linux-x64.AppImage
+          path: MinCap-Linux-x64.AppImage
           if-no-files-found: error
 
   release:
@@ -225,7 +224,7 @@ jobs:
           [ "${#apps[@]}" -eq 3 ] || { echo "::error::expected exactly 3 app files in dist/"; exit 1; }
           for f in dist/*; do
             case "$(basename "$f")" in
-              MinCap-*-macOS.dmg|MinCap-*-Windows-x64.exe|MinCap-*-Linux-x64.AppImage|recomplauncher.json) ;;
+              MinCap-macOS.dmg|MinCap-Windows-x64.exe|MinCap-Linux-x64.AppImage|recomplauncher.json) ;;
               *) echo "::error::unexpected file in dist/: $f"; exit 1 ;;
             esac
           done
@@ -233,9 +232,9 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           files: |
-            dist/MinCap-*-macOS.dmg
-            dist/MinCap-*-Windows-x64.exe
-            dist/MinCap-*-Linux-x64.AppImage
+            dist/MinCap-macOS.dmg
+            dist/MinCap-Windows-x64.exe
+            dist/MinCap-Linux-x64.AppImage
             dist/SHA256SUMS.txt
             dist/recomplauncher.json
           generate_release_notes: true

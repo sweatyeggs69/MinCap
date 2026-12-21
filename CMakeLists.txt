@@ -324,7 +324,7 @@ if(TARGET SDL3::SDL3)
     if(MINCAP_PACKAGE AND WIN32)
         # Release file: the single self-contained MinCap.exe (static runtime, SDL, zlib; licenses
         # embedded, see F1 > About and --licenses), copied under its release name.
-        set(mincap_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MinCap-${PROJECT_VERSION}-Windows-x64.exe")
+        set(mincap_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MinCap-Windows-x64.exe")
         add_custom_target(package_exe
             COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:mincap>" "${mincap_release_exe}"
             DEPENDS mincap

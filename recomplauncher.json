@@ -4,7 +4,7 @@
   "name": "MinCap",
   "repo": "sweatyeggs69/MinCap",
   "start": {
-    "program": ["MinCap.exe", "usr/bin/mincap", "mincap", "AppRun"],
+    "program": ["MinCap.exe", "MinCap-Windows-x64.exe", "usr/bin/mincap", "mincap", "AppRun"],
     "args": []
   },
   "config": [
